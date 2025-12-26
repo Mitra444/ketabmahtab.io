@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کتابخانه آنلاین مهتاب</title>
+    <style>
+        /* ★★★ متغیرهای طراحی ★★★ */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --gold: #ffd700;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --moon-glow: linear-gradient(45deg, #8e44ad, #3498db, #1abc9c);
+            --shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ★★★ انیمیشن‌ها ★★★ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 30px rgba(143, 68, 173, 0.6); }
+            50% { box-shadow: 0 0 50px rgba(143, 68, 173, 0.9); }
+        }
+
+        @keyframes moonGlow {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* ★★★ پایه‌ها ★★★ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--moon-glow);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ★★★ نوار ناوبری ★★★ */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 15px 40px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--moon-glow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-icon {
+            font-size: 1.3rem;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-icon:hover {
+            color: var(--secondary);
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ★★★ صفحه اصلی ★★★ */
+        .moon-header {
+            background: linear-gradient(135deg, rgba(46, 49, 65, 0.9), rgba(58, 43, 86, 0.9));
+            backdrop-filter: blur(20px);
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out;
+            border-bottom: 3px solid var(--gold);
+            margin-top: 60px;
+        }
+
+        .moon-header::before {
+            content: '🌙';
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            font-size: 8rem;
+            opacity: 0.3;
+            animation: moonGlow 4s ease-in-out infinite;
+        }
+.moon-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #fff, var(--gold), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: glow 3s infinite;
+        }
+
+        .books-showcase {
+            padding: 80px 40px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            position: relative;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+            margin-bottom: 60px;
+        }
+
+        .moon-book-card {
+            background: white;
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out both;
+            border: 2px solid transparent;
+            background: linear-gradient(white, white), var(--moon-glow);
+            background-clip: padding-box, border-box;
+            background-origin: padding-box, border-box;
+            height: 520px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .moon-book-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 40px 70px rgba(0,0,0,0.25);
+        }
+
+        /* ★★★ تخفیف ★★★ */
+        .discount-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+.book-image {
+            width: 130px;
+            height: 170px;
+            background: var(--moon-glow);
+            border-radius: 15px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.2rem;
+            animation: float 4s ease-in-out infinite;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .book-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .book-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .book-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .book-author {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .book-description {
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .book-price {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1rem;
+        }
+
+        .current-price {
+            color: var(--accent);
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        /* ★★★ دکمه جزئیات ★★★ */
+        .detail-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .detail-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        /* ★★★ سبد خرید ★★★ */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            left: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: 5px 0 25px rgba(0,0,0,0.1);
+            padding: 80px 25px 25px;
+            transition: all 0.3s ease;
+            z-index: 999;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.active {
+            left: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .cart-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--accent);
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 80px;
+            background: var(--moon-glow);
+            border-radius: 10px;
+            margin-left: 15px;
+            overflow: hidden;
+        }
+.cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .remove-item {
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .cart-total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 30px 0;
+            color: var(--primary);
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            background: #219a52;
+        }
+
+        /* ★★★ فوتر ★★★ */
+        .footer {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 50px 40px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+.footer-section a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-link:hover {
+            color: var(--gold);
+            transform: scale(1.2);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #ccc;
+        }
+
+        /* ★★★ مودال‌ها ★★★ */
+        .faq-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+.faq-modal {
+            background: linear-gradient(135deg, #8e44ad, #3498db);
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            border: 3px solid var(--gold);
+        }
+
+        .faq-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .faq-header h2 {
+            color: white;
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, #fff, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .close-faq {
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .faq-content {
+            color: white;
+        }
+
+        .faq-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .faq-item h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .faq-item p {
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* ★★★ ریسپانسیو ★★★ */
+        @media (max-width: 768px) {
+            .cart-sidebar {
+                width: 100%;
+                left: -100%;
+            }
+            
+            .moon-title {
+                font-size: 2.5rem;
+            }
+            
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .faq-modal {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ★★★ نوار ناوبری ★★★ -->
+    <nav class="navbar">
+        <div class="nav-brand">🌙 کتابخانه مهتاب</div>
+        <div class="nav-icons">
+            <div class="nav-icon" onclick="toggleCart()">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </nav>
+<!-- ★★★ سبد خرید ★★★ -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2 class="cart-title">🛒 سبد خرید شما</h2>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div id="cartItems"></div>
+        <div class="cart-total" id="cartTotal">مجموع: ۰ تومان</div>
+        <button class="checkout-btn" onclick="checkout()">💳 پرداخت نهایی</button>
+    </div>
+
+    <!-- ★★★ صفحه اصلی ★★★ -->
+    <div class="page active" id="mainPage">
+        <header class="moon-header">
+            <div class="header-content">
+                <h1 class="moon-title">🌙 کتابخانه آنلاین مهتاب</h1>
+            </div>
+        </header>
+
+        <section class="books-showcase">
+            <h2 class="section-title">📖 گنجینه کتاب‌های مهتاب</h2>
+            
+            <div class="books-grid">
+                <!-- کتاب ۱ -->
+                <div class="moon-book-card">
+                    <div class="discount-badge">۲۰٪ تخفیف</div>
+                    <div class="book-image">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.tiqie1DJYQQgLiKGRlcIJwHaKl?rs=1&pid=ImgDetMain&o=7&rm=3" alt="شازده کوچولو">
+                    </div>
+                    <h3 class="book-title">شازده کوچولو</h3>
+                    <p class="book-author">اثر آنتوان دو سنت اگزوپری</p>
+                    <p class="book-description">داستان فلسفی جاودانه درباره عشق، دوستی و معنای زندگی...</p>
+                    <div class="book-price">
+                        <span class="current-price">114,000 تومان</span>
+                        <span class="original-price">156,000 تومان</span>
+                    </div>
+                    <button class="detail-btn" onclick="showBookDetail(1)">
+                        📖 مشاهده جزئیات
+                    </button>
+                </div>
+
+                <!-- کتاب ۲ -->
+                <div class="moon-book-card">
+                    <div class="discount-badge">۱۵٪ تخفیف</div>
+                    <div class="book-image">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.5LRxiNbAM_b9tz__pAt8IgHaKl?rs=1&pid=ImgDetMain&o=7&rm=3" alt="ملت عشق">
+                    </div>
+                    <h3 class="book-title">ملت عشق</h3>
+                    <p class="book-author">اثر الیف شافاک</p>
+                    <p class="book-description">رمانی عرفانی که پلی بین شرق و غرب ایجاد کرده...</p>
+                    <div class="book-price">
+                        <span class="current-price">230,000 تومان</span>
+                        <span class="original-price">190,000 تومان</span>
+                    </div>
+                    <button class="detail-btn" onclick="showBookDetail(2)">
+                        📖 مشاهده جزئیات
+                    </button>
+                </div>
+
+                <!-- کتاب ۳ -->
+                <div class="moon-book-card">
+                    <div class="book-image">
+                        <img src="https://th.bing.com/th/id/R.7fa3194731b65ff6dea2ddba665e150d?rik=cwYqFEjfDnsSRg&pid=ImgRaw&r=0" alt="کیمیاگر">
+                    </div>
+                    <h3 class="book-title">کیمیاگر</h3>
+                    <p class="book-author">اثر پائولو کوئلیو</p>
+                    <p class="book-description">سفری خارق‌العاده به دنبال گنج درون و کشف رازهای زندگی...</p>
+                    <div class="book-price">
+                        <span class="current-price">320,000 تومان</span>
+                    </div>
+                    <button class="detail-btn" onclick="showBookDetail(3)">
+                        📖 مشاهده جزئیات
+                    </button>
+                </div>
+
+                <!-- کتاب ۴ -->
+                <div class="moon-book-card">
+                    <div class="discount-badge">۱۰٪ تخفیف</div>
+<div class="book-image">
+                        <img src="https://tse4.mm.bing.net/th/id/OIP.KG5mVhgJ0ZrOlcAlqOTWCgAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="بوف کور">
+                    </div>
+                    <h3 class="book-title">بوف کور</h3>
+                    <p class="book-author">اثر صادق هدایت</p>
+                    <p class="book-description">شاهکار ادبیات مدرن ایران با نگاهی عمیق به مرگ، عشق و تنهایی...</p>
+                    <div class="book-price">
+                        <span class="current-price">140,000 تومان</span>
+                        <span class="original-price">120,000 تومان</span>
+                    </div>
+                    <button class="detail-btn" onclick="showBookDetail(4)">
+                        📖 مشاهده جزئیات
+                    </button>
+                </div>
+
+                <!-- کتاب ۵ -->
+                <div class="moon-book-card">
+                    <div class="book-image">
+                        <img src="https://img.ketabrah.ir/img/l/1196629235963503.jpg" alt="صد سال تنهایی">
+                    </div>
+                    <h3 class="book-title">صد سال تنهایی</h3>
+                    <p class="book-author">اثر گابریل گارسیا مارکز</p>
+                    <p class="book-description">رمانی سورئال از برنده نوبل ادبیات، روایت خاندان بوئندیا...</p>
+                    <div class="book-price">
+                        <span class="current-price">132,000 تومان</span>
+                    </div>
+                    <button class="detail-btn" onclick="showBookDetail(5)">
+                        📖 مشاهده جزئیات
+                    </button>
+                </div>
+
+                <!-- کتاب ۶ -->
+                <div class="moon-book-card">
+                    <div class="discount-badge">۲۵٪ تخفیف</div>
+                    <div class="book-image">
+                        <img src="https://th.bing.com/th/id/R.b3bc1f64b20432044c3c21a2fe80d3d9?rik=NFC8EwmHfaQbDw&pid=ImgRaw&r=0" alt="جنایت و مکافات">
+                    </div>
+                    <h3 class="book-title">جنایت و مکافات</h3>
+                    <p class="book-author">اثر فیودور داستایفسکی</p>
+                    <p class="book-description">کاوشی عمیق در روان انسان و مبارزه بین خیر و شر...</p>
+                    <div class="book-price">
+                        <span class="current-price">390,000 تومان</span>
+                        <span class="original-price">321,000 تومان</span>
+                    </div>
+                    <button class="detail-btn" onclick="showBookDetail(6)">
+                        📖 مشاهده جزئیات
+                    </button>
+                </div>
+
+                <!-- کتاب ۷ -->
+                <div class="moon-book-card">
+                    <div class="book-image">
+                        <img src="https://tse3.mm.bing.net/th/id/OIP.qrpikqa2rhpKls7gXw6OewHaKi?rs=1&pid=ImgDetMain&o=7&rm=3" alt="سمفونی مردگان">
+                    </div>
+                    <h3 class="book-title">سمفونی مردگان</h3>
+                    <p class="book-author">اثر عباس معروفی</p>
+                    <p class="book-description">رمانی مدرن درباره خانواده، عشق و تباهی در جامعه ایرانی...</p>
+                    <div class="book-price">
+                        <span class="current-price">399,000 تومان</span>
+                    </div>
+                    <button class="detail-btn" onclick="showBookDetail(7)">
+                        📖 مشاهده جزئیات
+                    </button>
+                </div>
+
+                <!-- کتاب ۸ -->
+                <div class="moon-book-card">
+                    <div class="discount-badge">۳۰٪ تخفیف</div>
+                    <div class="book-image">
+                        <img src="https://th.bing.com/th/id/R.b0f354a07f7c153e85a94d3b471e6b47?rik=0jxwOuSv31ll6Q&pid=ImgRaw&r=0" alt="انسان خردمند">
+                    </div>
+                    <h3 class="book-title">انسان خردمند</h3>
+<p class="book-author">اثر یووال نوح هراری</p>
+                    <p class="book-description">تاریخچه مختصر بشر از عصر حجر تا عصر فناوری...</p>
+                    <div class="book-price">
+                        <span class="current-price">221,000 تومان</span>
+                        <span class="original-price">199,000 تومان</span>
+                    </div>
+                    <button class="detail-btn" onclick="showBookDetail(8)">
+                        📖 مشاهده جزئیات
+                    </button>
+                </div>
+
+                <!-- کتاب ۹ -->
+                <div class="moon-book-card">
+                    <div class="book-image">
+                        <img src="https://tse1.mm.bing.net/th/id/OIP.YWcfFs8oXHXeC_8dMtXCEQHaKl?w=840&h=1200&rs=1&pid=ImgDetMain&o=7&rm=3" alt="هری پاتر">
+                    </div>
+                    <h3 class="book-title">هری پاتر و سنگ جادو</h3>
+                    <p class="book-author">اثر جی.کی. رولینگ</p>
+                    <p class="book-description">شروع ماجراجویی‌های جادویی هری پاتر در مدرسه هاگوارتز...</p>
+                    <div class="book-price">
+                        <span class="current-price">180,000 تومان</span>
+                    </div>
+                    <button class="detail-btn" onclick="showBookDetail(9)">
+                        📖 مشاهده جزئیات
+                    </button>
+                </div>
+
+                <!-- کتاب ۱۰ -->
+                <div class="moon-book-card">
+                    <div class="discount-badge">۱۸٪ تخفیف</div>
+                    <div class="book-image">
+                        <img src="https://img.ketabrah.ir/img/l/8000539751639385.jpg" alt="شب های روشن">
+                    </div>
+                    <h3 class="book-title">شب های روشن</h3>
+                    <p class="book-author">اثر فیودور داستایفسکی</p>
+                    <p class="book-description">داستانی کوتاه و عمیق درباره تنهایی، عشق و امید...</p>
+                    <div class="book-price">
+                        <span class="current-price">175,000 تومان</span>
+                        <span class="original-price">155,000 تومان</span>
+                    </div>
+                    <button class="detail-btn" onclick="showBookDetail(10)">
+                        📖 مشاهده جزئیات
+                    </button>
+                </div>
+
+                <!-- کتاب ۱۱ -->
+                <div class="moon-book-card">
+                    <div class="discount-badge">۱۲٪ تخفیف</div>
+                    <div class="book-image">
+                        <img src="https://ghafasebook.ir/wp-content/uploads/2025/05/%D9%87%D9%85%D9%87-%D9%85%DB%8C%D9%85%DB%8C%D8%B1%D9%86%D8%AF-%D8%B3%DB%8C%D9%85%D9%88%D9%86-%D8%AF%D9%88%D8%A8%D9%88%D8%A7%D8%B1.webp" alt="همه می میرند">
+                    </div>
+                    <h3 class="book-title">همه می میرند</h3>
+                    <p class="book-author">اثر سیمون دوبووار</p>
+                    <p class="book-description">رمانی فلسفی درباره مرگ، زندگی و معنای وجود...</p>
+                    <div class="book-price">
+                        <span class="current-price">220,000 تومان</span>
+                        <span class="original-price">199,000 تومان</span>
+                    </div>
+                    <button class="detail-btn" onclick="showBookDetail(11)">
+                        📖 مشاهده جزئیات
+                    </button>
+                </div>
+
+                <!-- کتاب ۱۲ -->
+                <div class="moon-book-card">
+                    <div class="book-image">
+                        <img src="https://tse1.mm.bing.net/th/id/OIP.nLw1G7RLfAN6-O81evUGyQHaLV?rs=1&pid=ImgDetMain&o=7&rm=3" alt="غرور و تعصب">
+                    </div>
+                    <h3 class="book-title">غرور و تعصب</h3>
+                    <p class="book-author">اثر جین آستن</p>
+                    <p class="book-description">رمانی کلاسیک درباره عشق، طبقات اجتماعی و زندگی اشرافی...</p>
+                    <div class="book-price">
+<span class="current-price">213,000 تومان</span>
+                    </div>
+                    <button class="detail-btn" onclick="showBookDetail(12)">
+                        📖 مشاهده جزئیات
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ★★★ فوتر ★★★ -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ارتباط با ما</h3>
+                    <p>📞 تلفن: 09365383682</p>
+                    <p>📧 ایمیل: @narges-bh.adory.com</p>
+                    <p>📍 آدرس:مشهد،شهرک شهید رجایی،خیابان اروند،موعود 36،پلاک 33</p>
+                    <div class="social-links">
+                        <a class="social-link" onclick="alert('اینستاگرام')">📱</a>
+                        <a class="social-link" onclick="alert('تلگرام')">📸</a>
+                        <a class="social-link" onclick="alert('توییتر')">✈️</a>
+                        <a class="social-link" onclick="alert('یوتیوب')">📺</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>خدمات مشتریان</h3>
+                    <a onclick="showModal('faqModal')">سوالات متداول</a>
+                    <a onclick="showModal('paymentModal')">روش‌های پرداخت</a>
+                    <a onclick="showModal('returnModal')">شرایط بازگرداندن کتاب</a>
+                    <a onclick="showModal('guideModal')">راهنمای خرید</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>نظرسنجی</h3>
+                    <p>نظر شما برای ما ارزشمند است</p>
+                    <p>به کتابخانه مهتاب چه امتیازی می‌دهید؟</p>
+                    <button class="survey-btn" onclick="showModal('surveyModal')" style="
+                        background: var(--gold);
+                        color: var(--primary);
+                        border: none;
+                        padding: 10px 20px;
+                        border-radius: 10px;
+                        cursor: pointer;
+                        font-weight: 600;
+                        margin-top: 10px;
+                    ">شرکت در نظرسنجی</button>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© ۱۴۰۳ کلیه حقوق برای کتابخانه آنلاین مهتاب محفوظ است</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ★★★ مودال‌ها ★★★ -->
+    <div id="faqModal" class="faq-modal-overlay">
+        <div class="faq-modal">
+            <div class="faq-header">
+                <h2>📚 سوالات متداول</h2>
+                <button class="close-faq" onclick="closeModal('faqModal')">✕</button>
+            </div>
+            <div class="faq-content">
+                <div class="faq-item">
+                    <h3>🌟 چگونه کتاب سفارش دهم؟</h3>
+                    <p>• به صفحه اصلی مراجعه کنید<br>• کتاب مورد نظر را انتخاب نمایید<br>• روی 'مشاهده جزئیات' کلیک کنید<br>• 'افزودن به سبد خرید' را بزنید<br>• به سبد خرید رفته و خرید را نهایی کنید</p>
+                </div>
+                <div class="faq-item">
+                    <h3>🚀 زمان تحویل کتاب چقدر است؟</h3>
+                    <p>• تهران: ۱ تا ۲ روز کاری<br>• شهرستان: ۳ تا ۵ روز کاری<br>• پیک فوری: همان روز (تهران)</p>
+                </div>
+                <div class="faq-item">
+                    <h3>💳 روش‌های پرداخت چیست؟</h3>
+                    <p>• پرداخت آنلاین با کارت‌های شتاب<br>• پرداخت در محل (پس از دریافت)<br>• کیف پول الکترونیکی</p>
+                </div>
+                <div class="faq-item">
+                    <h3>📦 آیا امکان بازگرداندن کتاب وجود دارد؟</h3>
+                    <p>• بله، تا ۷ روز پس از دریافت<br>• کتاب باید سالم باشد<br>• کتاب‌های تخفیف‌دار قابل بازگشت نیستند</p>
+                </div>
+            </div>
+        </div>
+    </div>
+<div id="paymentModal" class="faq-modal-overlay">
+        <div class="faq-modal">
+            <div class="faq-header">
+                <h2>💳 روش‌های پرداخت</h2>
+                <button class="close-faq" onclick="closeModal('paymentModal')">✕</button>
+            </div>
+            <div class="faq-content">
+                <div class="faq-item">
+                    <h3>💳 پرداخت آنلاین</h3>
+                    <p>• کلیه کارت‌های عضو شتاب<br>• پرداخت امن با درگاه بانکی<br>• تایید فوری پرداخت<br>• امکان پرداخت با موبایل</p>
+                </div>
+                <div class="faq-item">
+                    <h3>🏪 پرداخت در محل</h3>
+                    <p>• مخصوص سفارشات تهران<br>• پرداخت نقدی هنگام تحویل<br>• امکان پرداخت با کارت خوان<br>• بدون کارمزد اضافی</p>
+                </div>
+                <div class="faq-item">
+                    <h3>📱 کیف پول الکترونیکی</h3>
+                    <p>• شارژ حساب کاربری<br>• پرداخت سریع و آسان<br>• امکان ذخیره اعتبار<br>• تراکنش‌های لحظه‌ای</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="returnModal" class="faq-modal-overlay">
+        <div class="faq-modal">
+            <div class="faq-header">
+                <h2>📦 شرایط بازگرداندن کتاب</h2>
+                <button class="close-faq" onclick="closeModal('returnModal')">✕</button>
+            </div>
+            <div class="faq-content">
+                <div class="faq-item">
+                    <h3>✅ کتاب‌های قابل بازگشت</h3>
+                    <p>• کتاب‌های دارای اشکال چاپی<br>• کتاب‌های آسیب دیده در حمل<br>• کتاب‌های با محتوای نادرست<br>• تا ۷ روز پس از دریافت</p>
+                </div>
+                <div class="faq-item">
+                    <h3>❌ کتاب‌های غیر قابل بازگشت</h3>
+                    <p>• کتاب‌های تخفیف‌دار ویژه<br>• کتاب‌های الکترونیکی<br>• کتاب‌های شخصی سازی شده<br>• کتاب‌های با مهر کتابخانه</p>
+                </div>
+                <div class="faq-item">
+                    <h3>📞 فرآیند بازگرداندن</h3>
+                    <p>• تماس با پشتیبانی<br>• دریافت کد مرجوعی<br>• بسته‌بندی مناسب کتاب<br>• ارسال با پیک رایگان</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="guideModal" class="faq-modal-overlay">
+        <div class="faq-modal">
+            <div class="faq-header">
+                <h2>🛒 راهنمای خرید</h2>
+                <button class="close-faq" onclick="closeModal('guideModal')">✕</button>
+            </div>
+            <div class="faq-content">
+                <div class="faq-item">
+                    <h3>📖 مرحله ۱: انتخاب کتاب</h3>
+                    <p>• جستجو در بین کتاب‌ها<br>• مطالعه خلاصه کتاب<br>• مشاهده نظرات کاربران<br>• بررسی قیمت و تخفیف‌ها</p>
+                </div>
+                <div class="faq-item">
+                    <h3>🛒 مرحله ۲: افزودن به سبد</h3>
+                    <p>• کلیک روی 'مشاهده جزئیات'<br>• بررسی اطلاعات کامل<br>• افزودن به سبد خرید<br>• ادامه خرید یا تسویه</p>
+                </div>
+                <div class="faq-item">
+                    <h3>💳 مرحله ۳: پرداخت</h3>
+                    <p>• مرور سبد خرید<br>• انتخاب روش پرداخت<br>• تکمیل اطلاعات ارسال<br>• تایید نهایی سفارش</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ★★★ مودال نظرسنجی ★★★ -->
+    <div id="surveyModal" class="faq-modal-overlay">
+        <div class="faq-modal">
+            <div class="faq-header">
+                <h2>🌟 نظرسنجی کتابخانه مهتاب</h2>
+                <button class="close-faq" onclick="closeModal('surveyModal')">✕</button>
+            </div>
+            <div class="faq-content">
+                <div class="faq-item">
+                    <h3>به کتابخانه ما چه امتیازی میدی؟</h3>
+                    <p style="text-align: center; font-size: 1.2rem;">⭐⭐⭐⭐⭐</p>
+                </div>
+<div class="faq-item">
+                    <h3>نظرت درباره کتابخانه:</h3>
+                    <textarea style="width:100%; height:100px; padding:10px; border-radius:8px; border:1px solid #ddd; font-family: inherit;" placeholder="نظر خودت رو اینجا بنویس..."></textarea>
+                </div>
+                
+                <button onclick="closeModal('surveyModal'); alert('با تشکر از نظر شما!')" style="
+                    width: 100%;
+                    padding: 15px;
+                    background: var(--success);
+                    color: white;
+                    border: none;
+                    border-radius: 12px;
+                    font-size: 1.1rem;
+                    font-weight: 600;
+                    cursor: pointer;
+                    margin-top: 20px;
+                ">✅ ارسال نظر</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ★★★ توابع مودال‌ها ★★★
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // ★★★ بستن مودال با کلیک بیرون ★★★
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('faq-modal-overlay')) {
+                e.target.style.display = 'none';
+            }
+        });
+
+        // ★★★ بستن مودال با کلید ESC ★★★
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const modals = document.querySelectorAll('.faq-modal-overlay');
+                modals.forEach(modal => {
+                    modal.style.display = 'none';
+                });
+            }
+        });
+
+        // ★★★ بقیه توابع ★★★
+        function showBookDetail(bookId) {
+            alert('🎉 آفرین! دکمه کار میکنه! کتاب شماره: ' + bookId);
+        }
+
+        let cart = [];
+
+        
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('active');
+        }
+        
+        function checkout() {
+            alert('پرداخت با موفقیت انجام شد!');
+        }
+
+    </script>
+</body>
+</html>
+  
